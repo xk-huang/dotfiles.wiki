@@ -18,9 +18,10 @@ If you have known the concept already, I have prepared the commands for you:
 
 ```bash
 # Create a pair of ssh keys
+# Change `ANY_STING`. It is typically your email.
 ssh-keygen -t ed25519 -C ANY_STING 
 # Hit [enter] all the way down, as I usually do not set the `passphrase`.
-# -C ANY_STING, is typically your email.
+
 # -f ./id_ed25519, to specify key path if you do not want to save in the default path `~/.ssh/`.
 
 # This will show your public key, copy it down for later usage.
