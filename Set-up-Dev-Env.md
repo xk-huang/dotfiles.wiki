@@ -153,5 +153,7 @@ The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/sc
 ## Where to Put My Data
 
 Usually, your default path is `/home/$USERNAME`.
-However, 
+However, system disk can be jammed.
+We can save the data and code in other places like `/mnt/disk_1`.
+Use `df -h` to check the path.
 
