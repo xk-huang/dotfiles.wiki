@@ -47,7 +47,7 @@ USER_NAME=
 SSH_PUB_KEY=
 
 useradd $USER_NAME -ms /bin/bash 
-# -d /home/my-new-user, use another directory as you home directory.
+# useradd ... -d /path/to/my/new/home, use another directory as you home directory.
 
 echo "${USER_NAME}:${PASSWORD}" | chpasswd
 
