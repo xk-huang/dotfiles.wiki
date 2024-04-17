@@ -65,6 +65,9 @@ echo "$SSH_PUB_KEY" >> $HOME/.ssh/authorized_keys
 chmod 700 $HOME/.ssh/
 chmod 600 $HOME/.ssh/authorized_keys
 ```
+
+After you finish editing, copy the edited commands and run it.
+
 Finally, exit the current shell (CTRL+D or type in `exit`),
 and login your account by `ssh USER_NAME@SERVER_IP`.
 
