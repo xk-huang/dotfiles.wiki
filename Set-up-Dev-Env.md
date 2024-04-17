@@ -49,7 +49,7 @@ if [[ $? == 0 ]]; then
 else
     echo "No docker"
 fi
-usermod -aG sudo $USER_NAME
+# usermod -aG sudo $USER_NAME
 
 su $USER_NAME
 mkdir $HOME/.ssh -p
