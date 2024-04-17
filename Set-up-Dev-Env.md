@@ -154,6 +154,6 @@ The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/sc
 
 Usually, your default path is `/home/$USERNAME`.
 However, system disk can be jammed.
-We can save the data and code in other places like `/mnt/disk_1`.
+We can save the data and code in other places like `/mnt/disk_1` (it depends on the path where the disk is mounted).
 Use `df -h` to check the path and save your code and data accordingly.
 
