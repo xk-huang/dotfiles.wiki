@@ -39,13 +39,15 @@ After accessing the remote cluster, we need to create our own accounts:
 2. Then, edit the script below, add `PASSWORD` to whatever you like, add `USER_NAME`, and add `SSH_PUB_KEY`.
     - Note that you can access your **local** ssh key by open the `~/.ssh/id_*.pub` file (Check the end of [Create SSH key](https://github.com/xk-huang/dotfiles/wiki/Set-up-Dev-Env#create-ssh-key ).
     - An example: `PASSWORD=My_eVERY_H@Rd_P@33W0rd`, `USER_NAME=monkey`, `SSH_PUB_KEY='ssh-ed25519 ??? true_monkey@gmail.com'`.
+    - Use `useradd ... -d /path/to/my/new/home` to change you home directory to another one.
 
 ```shell
 PASSWORD=
 USER_NAME=
 SSH_PUB_KEY=
 
-useradd $USER_NAME -ms /bin/bash
+useradd $USER_NAME -ms /bin/bash 
+# -d /home/my-new-user, use another directory as you home directory.
 
 echo "${USER_NAME}:${PASSWORD}" | chpasswd
 
@@ -147,4 +149,9 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/s
 ```
 
 The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/scripts/setup_env.sh.
+
+## Where to Put My Data
+
+Usually, your default path is `/home/$USERNAME`.
+However, 
 
