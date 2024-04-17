@@ -150,10 +150,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/s
 
 The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/scripts/setup_env.sh.
 
-## Where to Put My Data
+## Where to Put My Code and Data
 
 Usually, your default path is `/home/$USERNAME`.
 However, system disk can be jammed.
 We can save the data and code in other places like `/mnt/disk_1`.
-Use `df -h` to check the path.
+Use `df -h` to check the path and save your code and data accordingly.
 
