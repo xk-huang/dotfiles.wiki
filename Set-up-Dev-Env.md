@@ -1,3 +1,8 @@
+## Before We Start
+
+Definitely check this lecture [The Missing Semester of Your CS Education - MIT](https://missing.csail.mit.edu/)!
+It covers most of the content in this wiki.
+
 ## Prepare Account
 
 ### Create SSH key
@@ -11,7 +16,7 @@ It will guide your through the process of generating keys, upload keys, and conn
 
 If you have known the concept already, I have prepared the commands for you:
 
-```shell
+```bash
 # Create a pair of ssh keys
 ssh-keygen -t ed25519 -C ANY_STING 
 # Hit [enter] all the way down, as I usually do not set the `passphrase`.
@@ -125,4 +130,17 @@ Host jump-machine
 Connect the server like `ssh my_super_fast_server_3-jump`.
 
 
+## Try my dev env!
+
+I use zsh + Oh-my-zsh + Tmux to boost my development experience.
+
+- **WARNING**: I changed the default trigger key binding of tmux from `CTRL+B` to `CTRL+A` like https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/.
+
+You can simply run this command to set up it:
+
+```shell
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/scripts/setup_env.sh)"
+```
+
+The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/scripts/setup_env.sh.
 
