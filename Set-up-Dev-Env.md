@@ -23,6 +23,7 @@ ssh-keygen -y -f ~/.ssh/id_ed25519
 # Or just open the file `~/.ssh/id_ed25519.pub`
 ```
 
+
 ### Create account on the remote server
 
 After accessing the remote cluster, we need to create our own accounts:
@@ -30,8 +31,8 @@ After accessing the remote cluster, we need to create our own accounts:
 1. First, run `sudo -i` to enter the root mode.
 
 2. Then, edit the script below, add `PASSWORD` to whatever you like, add `USER_NAME`, and add `SSH_PUB_KEY`.
-    - Note that you can access your **local** ssh key by open the `~/.ssh/id_*.pub` file (Check the end of [Create SSH key](https://github.com/xk-huang/dotfiles/wiki/Set-up-Dev-Env/_edit#create-ssh-key).
-    - An example, `PASSWORD=My_eVERY_H@Rd_P@33W0rd`, `USER_NAME=monkey`, `SSH_PUB_KEY='ssh-ed25519 ??? true_monkey@gmail.com'`.
+  - Note that you can access your **local** ssh key by open the `~/.ssh/id_*.pub` file (Check the end of [Create SSH key](https://github.com/xk-huang/dotfiles/wiki/Set-up-Dev-Env/_edit#create-ssh-key).
+  - An example, `PASSWORD=My_eVERY_H@Rd_P@33W0rd`, `USER_NAME=monkey`, `SSH_PUB_KEY='ssh-ed25519 ??? true_monkey@gmail.com'`.
 
 ```shell
 PASSWORD=
@@ -58,3 +59,70 @@ echo "$SSH_PUB_KEY" >> $HOME/.ssh/authorized_keys
 chmod 700 $HOME/.ssh/
 chmod 600 $HOME/.ssh/authorized_keys
 ```
+Finally, exit the current shell (CTRL+D or type in `exit`),
+and login your account by `ssh USER_NAME@SERVER_IP`.
+
+
+
+## Connect Remote Servers (Easily)
+
+Open the local file (on your computer!) `~/.ssh/config`.
+
+Add these lines into it.
+Edit `USER_NAME` with your user name.
+You can add more servers just follow this format.
+
+```ssh_config
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 30
+    ControlMaster auto
+    ControlPath ~/.ssh/ssh_mux-%r@%h:%p
+    ControlPersist 1h
+
+Host my_super_fast_server_1
+    HostName 12.34.56.78
+
+Host my_super_fast_server_2
+    HostName 12.34.56.79
+
+Host my_super_fast_server_3
+    HostName 12.34.56.79
+
+# add more servers here, just follow the format
+# remember to add the news ones below.
+Host my_super_fast_server_1 my_super_fast_server_2 my_super_fast_server_3
+    User USER_NAME
+    Port 22
+    ForwardAgent yes
+```
+
+Connect the server like `ssh my_super_fast_server_1`.
+
+### Jump Host
+
+When your are out of the network. You can try jump host to forward your connection.
+
+The only difference is that we edit the `Host` and add a new jump host:
+
+```ssh_config
+Host my_super_fast_server_3-jump
+    HostName 12.34.56.79
+
+Host ... my_super_fast_server_3-jump
+    User USER_NAME
+    Port 22
+    ForwardAgent yes
+    ProxyCommand ssh -W %h:%p jump-machine
+
+Host jump-machine
+    HostName 8.210.160.55
+    User USER_NAME
+    Port ???
+    ForwardAgent yes
+```
+
+Connect the server like `ssh my_super_fast_server_3-jump`.
+
+
+
