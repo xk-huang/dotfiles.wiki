@@ -1,3 +1,17 @@
+# Install NVIDIA Docker
+
+If `nvidia-container-toolkit` is not installed, docker raises `docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]].`
+
+Check if there is `nvidia-container-toolkit`. 
+
+```shell
+dpkg -l | grep nvidia
+```
+
+If not, install it:
+(As of 040424) https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+- Remember to configure it according to "Configuration".
+
 # Official Docker Guide from NVIDIA
 
 Official guide from NVIDIA for configure DGX with docker, incl. ip conflict, proxy, user permission for using docker, and container registry.
