@@ -54,4 +54,4 @@ $IMAGE_NAME
 docker exec -it $CONTAINER_NAME bash
 ```
 
-NOTE: do not mount `$HOME`. Since some packages are installed in `$HOME/.local` which may cause contradiction.
+NOTE: do not mount `$HOME`. Since some packages are installed in `$HOME/.local`. This may cause contradiction.
