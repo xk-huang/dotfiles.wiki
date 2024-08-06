@@ -45,8 +45,7 @@ docker run -td \
 --user $(id -u ${USER}):$(id -g ${USER}) \
 -v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro -v /etc/shadow:/etc/shadow:ro \
 --group-add $(getent group docker | cut -d: -f3) --group-add $(getent group sudo | cut -d: -f3) \
--e HOME=$HOME -e USER=$USER \
--v $HOME:$HOME \
+-e USER=$USER \
 -v $BASE_WS:$BASE_WS \
 -w $BASE_WS \
 --name $CONTAINER_NAME \
@@ -54,3 +53,5 @@ $IMAGE_NAME
 
 docker exec -it $CONTAINER_NAME bash
 ```
+
+NOTE: do not mount `$HOME`. Since some packages are installed in `$HOME/.local` which may cause contradiction.
