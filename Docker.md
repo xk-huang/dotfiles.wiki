@@ -313,6 +313,41 @@ https://docs.docker.com/engine/security/userns-remap/
 https://gist.github.com/heyfluke/b8372df866ec2584f9a51ca7d7fe9ebb
 https://blog.csdn.net/brhiker/article/details/107507983
 
+
+
+## No locally stored user info
+
+Write your user info first.
+
+```shell
+mkdir -p misc
+cat /etc/passwd >> misc/passwd
+getent passwd $USER >> misc/passwd
+
+BASE_DIR=$(pwd)
+IMAGE_NAME="methylformer:240806"
+CONTAINER_NAME="240806-methylformer-xiaoke"
+
+docker build -t $IMAGE_NAME -f docker/dockerfile .
+
+docker run -td  \
+--gpus all \
+--ipc=host \
+--network host \
+--ulimit memlock=-1 --ulimit stack=67108864 \
+--user $(id -u ${USER}):$(id -g ${USER}) \
+--group-add $(getent group docker | cut -d: -f3) --group-add $(getent group sudo | cut -d: -f3) \
+-v $(realpath misc/passwd):/etc/passwd:ro  \
+-v $BASE_DIR:$BASE_DIR \
+-w $(pwd) \
+--name $CONTAINER_NAME  \
+$IMAGE_NAME
+
+
+CONTAINER_NAME="240806-methylformer-xiaoke"
+docker exec -it $CONTAINER_NAME bash
+```
+
 # Extend container
 
 If you do not want to install the dependency in `pip install`, add `--no-deps`.
@@ -396,6 +431,3 @@ docker rm -f your_container_name
 # --entrypoint, rewrite entrypoint, e.g., `--entrypoint=zsh`
 ```
 
-# Tutorial from ENCCS- Upscaling AI with Containers (Unread)
-
-https://enccs.github.io/upscalingAIcontainer/
