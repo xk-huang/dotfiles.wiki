@@ -9,7 +9,13 @@ I use zsh + Oh-my-zsh + Tmux to boost my development experience.
 
 - **WARNING**: I changed the default trigger key binding of tmux from `CTRL+B` to `CTRL+A` like https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/.
 
-You can simply run this command to set up it:
+You can simply run this command to set it up:
+
+```shell
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/scripts/setup_env.sh)"
+```
+
+The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/scripts/setup_env.sh.
 
 ## Prepare Account
 
@@ -175,13 +181,6 @@ eval "$(ssh-agent -s)" > /dev/null 2>&1 && ssh-add ~/.ssh/YOUR_SSH_PRIVATE_KEY >
 ```
 
 
-
-```shell
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/scripts/setup_env.sh)"
-```
-
-The file can be accessed here: https://github.com/xk-huang/dotfiles/blob/main/scripts/setup_env.sh.
-
 ## Where to Put My Code and Data
 
 Usually, your default path is `/home/$USERNAME`.
@@ -189,3 +188,6 @@ However, system disk can be jammed.
 We can save the data and code in other places like `/mnt/disk_1` (it depends on the path where the disk is mounted).
 Use `df -h` to check the path and save your code and data accordingly.
 
+DO NOT INSTALL `conda`/`miniconda` in home!!!
+DO NOT INSTALL `conda`/`miniconda` in home!!!
+DO NOT INSTALL `conda`/`miniconda` in home!!!
