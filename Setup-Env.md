@@ -3,6 +3,14 @@
 Definitely check this lecture [The Missing Semester of Your CS Education - MIT](https://missing.csail.mit.edu/)!
 It covers most of the content in this wiki.
 
+## Try my dev env!
+
+I use zsh + Oh-my-zsh + Tmux to boost my development experience.
+
+- **WARNING**: I changed the default trigger key binding of tmux from `CTRL+B` to `CTRL+A` like https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/.
+
+You can simply run this command to set up it:
+
 ## Prepare Account
 
 ### Create SSH key
@@ -27,6 +35,12 @@ ssh-keygen -t ed25519 -C ANY_STING
 # This will show your public key, copy it down for later usage.
 ssh-keygen -y -f ~/.ssh/id_ed25519
 # Or just open the file `~/.ssh/id_ed25519.pub`
+```
+
+Copy your public key to the remote server:
+
+```shell
+ssh-copy-id -i ~/.ssh/id_ed25519 SOME_REMOTE_SERVER
 ```
 
 
@@ -136,13 +150,31 @@ Host jump-machine
 Connect the server like `ssh my_super_fast_server_3-jump`.
 
 
-## Try my dev env!
+### Forward ssh key
 
-I use zsh + Oh-my-zsh + Tmux to boost my development experience.
+Edit `~/.ssh/config`, add the` ForwardAgent yes` line 
 
-- **WARNING**: I changed the default trigger key binding of tmux from `CTRL+B` to `CTRL+A` like https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/.
+```
+Host xxx
+    ForwardAgent Yes
+```
 
-You can simply run this command to set up it:
+Make sure `ssh-agent` is installed.
+
+```
+eval "$(ssh-agent -s)"
+# Output：Agent pid xxxxx
+ssh-add ~/.ssh/YOUR_SSH_PRIVATE_KEY
+# Output：Identity added: YOUR_SSH_PRIVATE_KEY (xxxx)
+```
+
+(NOT RECOMMENDED) Add it to `~/.bashrc` or other `rc` files.
+
+```
+eval "$(ssh-agent -s)" > /dev/null 2>&1 && ssh-add ~/.ssh/YOUR_SSH_PRIVATE_KEY > /dev/null 2>&1
+```
+
+
 
 ```shell
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/xk-huang/dotfiles/main/scripts/setup_env.sh)"
